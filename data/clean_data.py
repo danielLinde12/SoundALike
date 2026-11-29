@@ -72,30 +72,38 @@ def clean(raw):
     for col in FEATURES:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    # 4. Drop rows with ANY missing value (the spec says there are none)
+    # 4. Kaggle marks unavailable feature values as -1; treat them as missing.
+    df[FEATURES] = df[FEATURES].mask(df[FEATURES] == -1)
+
+    # 5. Drop rows with ANY missing value
     df = df.dropna()
 
-    # 5. Keep only the six languages we support
+    # 6. Normalize language capitalization and keep supported languages
+    df["language"] = df["language"].str.title()
     df = df[df["language"].isin(LANGUAGES)]
 
-    # 6. Drop bad data: a tempo of 0 means the analysis failed
+    # 7. Drop bad data: a tempo of 0 means the analysis failed
     df = df[df["tempo"] > 0]
 
-    # 7. Remove duplicates. track_id must be unique per row. We also drop
+    # 8. Remove duplicates. track_id must be unique per row. We also drop
     #    the same song+artist+language appearing under different ids.
     df = df.drop_duplicates(subset="track_id")
     df = df.drop_duplicates(subset=["track_name", "artist_name", "language"])
 
-    # 8. Scale every feature to 0-1 with min-max scaling:
+    # 9. Cap outliers at the 1st and 99th percentiles, then scale to 0-1:
     #        scaled = (x - min) / (max - min)
     #    Done AFTER cleaning, so dropped rows don't affect min and max.
     for col in FEATURES:
+        lower = df[col].quantile(0.01)
+        upper = df[col].quantile(0.99)
+        df[col] = df[col].clip(lower=lower, upper=upper)
+
         lo, hi = df[col].min(), df[col].max()
         if hi == lo:
             sys.exit(f"Feature '{col}' has the same value in every row.")
         df[col] = ((df[col] - lo) / (hi - lo)).round(4)
 
-    # 9. Put columns in the exact order the C++ loader expects
+    # 10. Put columns in the exact order the C++ loader expects
     df = df[["track_id", "track_name", "artist_name", "language"] + FEATURES]
 
     print(f"Rows in:  {start:,}")
