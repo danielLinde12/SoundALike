@@ -28,11 +28,6 @@ should have checked) · Missing case (didn't handle an input) · Design (worked,
 | 3 | 2026-11-08 | `data/clean_data.py` | Wrong assumption | Raw Kaggle column names were guessed (`ALIASES`) instead of checked against the real file. | Kevin | Ran the cleaner on the Kaggle CSV; the expected columns were present. |
 | 4 | 2026-11-12 | `data/clean_data.py` | Missing case | Language filter was case-sensitive, so a song labeled `english` was silently dropped. | Review test with a fake raw file | Normalize capitalization with `.str.title()` before filtering. |
 | 5 | 2026-11-12 | `data/clean_data.py` | Design | Plain min-max scaling lets one outlier squash a feature: a single -40 dB song pushed every other song's loudness into 0.79-1.0. | Kevin flagged it; review test confirmed it | Cap every feature at its 1st–99th percentile before min-max scaling. |
-
-**Running totals**: 5 mistakes. Bug 1 · Wrong assumption 2 · Missing case 1 · Design 1. Still open: 0.
-| 3 | 2026-11-08 | `data/clean_data.py` | Wrong assumption | Raw Kaggle column names are guesses (`ALIASES`), never checked against the real file. | Kevin | _Open: run on the real dataset._ |
-| 4 | 2026-11-12 | `data/clean_data.py` | Missing case | Language filter is case-sensitive, so a song labeled `english` is silently dropped. | Review test with a fake raw file | _Open: add `.str.title()` before the filter._ |
-| 5 | 2026-11-12 | `data/clean_data.py` | Design | Plain min-max scaling lets one outlier squash a feature: a single -40 dB song pushed every other song's loudness into 0.79-1.0. | Kevin flagged it; review test confirmed it | _Open: decide on clipping to the 1st-99th percentile._ |
 | 6 | 2026-11-18 | `tests/test_kd_tree.cpp` | Missing case | The first search tests had no tie exactly on a split line, so changing the skip test from `<=` to `<` (which breaks brute-force tie matching) still passed. Also drew the tree with `\` at line ends, which C++ treats as continuing the comment. | Breaking the code on purpose (mutation testing) | Added `testTieAcrossSplit`; moved the drawing into a `/* */` comment. |
 
-**Running totals** (update when adding rows): 6 mistakes. Bug 1 · Wrong assumption 2 · Missing case 2 · Design 1. Still open: 3.
+**Running totals** (update when adding rows): 6 mistakes. Bug 1 · Wrong assumption 2 · Missing case 2 · Design 1. Still open: 0.
