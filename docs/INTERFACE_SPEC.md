@@ -42,9 +42,8 @@ if out.returncode != 0:
 
 ## The JSON it prints
 
-`interface/sample_result.json` is a real example (Blinding Lights → Korean songs), made from
-`data/songs.csv`. **Build the interface against that file first**, before `soundalike` exists.
-Only the timing and distance-count numbers in the sample are placeholders.
+`interface/sample_result.json` is real output from `./soundalike` (Blinding Lights → Korean
+songs). It's handy for building and testing the interface without running the program.
 
 ```
 {
