@@ -1,0 +1,179 @@
+{
+  "query": {
+    "track_id": "04948IGlqY1vSh7AHbueiQ",
+    "name": "Blinding Lights",
+    "artist": "The Weeknd",
+    "language": "English",
+    "features": {
+      "danceability": 0.5313,
+      "energy": 0.7538,
+      "valence": 0.3542,
+      "acousticness": 0.0016,
+      "tempo": 0.861,
+      "loudness": 0.8621
+    }
+  },
+  "language": "Korean",
+  "k": 10,
+  "results": [
+    {
+      "track_id": "5hFlI0omJJ0OYXCIMLozvn",
+      "name": "Like That",
+      "artist": "ATEEZ",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.5263,
+        "energy": 0.7455,
+        "valence": 0.3596,
+        "acousticness": 0.0034,
+        "tempo": 0.9025,
+        "loudness": 0.8123
+      },
+      "distance": 0.0658
+    },
+    {
+      "track_id": "2iMtwujjXUGjpUraeSrvIm",
+      "name": "I GOT YOU (Instrumental)",
+      "artist": "TWICE",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.5128,
+        "energy": 0.8112,
+        "valence": 0.4133,
+        "acousticness": 0.0014,
+        "tempo": 0.9024,
+        "loudness": 0.8655
+      },
+      "distance": 0.0941
+    },
+    {
+      "track_id": "39nU2n25jRpJCYa6IGRn2P",
+      "name": "I GOT YOU (Original) (Instrumental)",
+      "artist": "TWICE",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.5128,
+        "energy": 0.8112,
+        "valence": 0.4133,
+        "acousticness": 0.0014,
+        "tempo": 0.9024,
+        "loudness": 0.8655
+      },
+      "distance": 0.0941
+    },
+    {
+      "track_id": "3NJ5Ksj7LNbvfNgEtl3o6Z",
+      "name": "Burn the Bridge",
+      "artist": "LE SSERAFIM",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.5448,
+        "energy": 0.7737,
+        "valence": 0.2854,
+        "acousticness": 0.0423,
+        "tempo": 0.8712,
+        "loudness": 0.9331
+      },
+      "distance": 0.1101
+    },
+    {
+      "track_id": "6hHzGmjnndU1GyJsZwQ0HH",
+      "name": "Prelude",
+      "artist": "NCT 127",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.5905,
+        "energy": 0.8394,
+        "valence": 0.3187,
+        "acousticness": 0.0079,
+        "tempo": 0.8291,
+        "loudness": 0.872
+      },
+      "distance": 0.1151
+    },
+    {
+      "track_id": "7cIn67LEvk16v6komC8znS",
+      "name": "ONE SPARK",
+      "artist": "TWICE",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.6188,
+        "energy": 0.7799,
+        "valence": 0.4101,
+        "acousticness": 0.0152,
+        "tempo": 0.8455,
+        "loudness": 0.8994
+      },
+      "distance": 0.1152
+    },
+    {
+      "track_id": "5HWi61VOEstTgBulwhENDp",
+      "name": "ONE SPARK (Instrumental)",
+      "artist": "TWICE",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.5263,
+        "energy": 0.7476,
+        "valence": 0.2629,
+        "acousticness": 0.001,
+        "tempo": 0.8454,
+        "loudness": 0.786
+      },
+      "distance": 0.1201
+    },
+    {
+      "track_id": "0AqPtGfAWSVSk7jIetBB5O",
+      "name": "No Hay Nadie Como Tú (Instrumental)",
+      "artist": "TWICE",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.5658,
+        "energy": 0.7987,
+        "valence": 0.4574,
+        "acousticness": 0.0043,
+        "tempo": 0.8857,
+        "loudness": 0.8654
+      },
+      "distance": 0.1204
+    },
+    {
+      "track_id": "6kgKJoTZgfxCmtb4gubA68",
+      "name": "WE KNOW",
+      "artist": "ATEEZ",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.604,
+        "energy": 0.7987,
+        "valence": 0.2779,
+        "acousticness": 0.0197,
+        "tempo": 0.8533,
+        "loudness": 0.8951
+      },
+      "distance": 0.1208
+    },
+    {
+      "track_id": "31PF8eu76bgCLNzNm0ZmBX",
+      "name": "紫陽花のような恋 (Hydrangea Love)",
+      "artist": "TOMORROW X TOGETHER",
+      "language": "Korean",
+      "features": {
+        "danceability": 0.4745,
+        "energy": 0.662,
+        "valence": 0.3832,
+        "acousticness": 0.0068,
+        "tempo": 0.851,
+        "loudness": 0.9086
+      },
+      "distance": 0.1216
+    }
+  ],
+  "songs_searched": 5385,
+  "timing_ms": {
+    "kd_tree": 0.004,
+    "brute_force": 0.021
+  },
+  "distances_computed": {
+    "kd_tree": 212,
+    "brute_force": 5385
+  }
+}

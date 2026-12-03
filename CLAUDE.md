@@ -98,3 +98,8 @@ Agree on the CSV format (column names and order) first so the data and loader ma
 
 Genre filter, 2D song map (PCA computed in Python, for display only), and a ball tree to compare
 against the k-d tree with many features.
+
+## Interface
+
+See `docs/INTERFACE_SPEC.md` for the plan: a C++ `soundalike` program (Daniel) prints JSON,
+and a Python + Streamlit app in `interface/` (Kevin) displays it.
