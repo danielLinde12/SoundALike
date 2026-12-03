@@ -75,6 +75,8 @@ Testing/
 /test_loader
 /test_brute_force
 /test_kd_tree
+/test_song_index
+/soundalike
 
 # Our Makefile is hand-written, not generated, so keep it
 # (the template above ignores every Makefile)
