@@ -16,11 +16,11 @@ To find the closest songs quickly, we built a **k-d tree** in C++. We compare it
 
 🚧 In progress. Planned milestones:
 
-- [ ] Choose and clean the song dataset
-- [ ] Brute-force search (baseline)
-- [ ] k-d tree: build and nearest-song search
-- [ ] Tests comparing the k-d tree to brute force
-- [ ] Benchmarks and plots
+- [x] Choose and clean the song dataset
+- [x] Brute-force search (baseline)
+- [x] k-d tree: build and nearest-song search
+- [x] Tests comparing the k-d tree to brute force
+- [x] Benchmarks and plots
 - [ ] Interface for searching songs
 
 ## Repository layout
@@ -34,12 +34,19 @@ data/         Song dataset (see "Data" below)
 
 ## How to build and run
 
-_Coming soon. We'll add the exact commands once the first version runs._
+Requirements: a C++17 compiler (`g++` or `clang++`), `make`, and Python 3 with
+`pandas` and `matplotlib` (only for data cleaning and plots).
 
-Requirements so far:
+From the repo root:
 
-- A C++17 compiler (e.g., `g++`)
-- Python 3 (for data preparation and the interface)
+```
+make test                    # build and run every correctness test
+make benchmark && ./benchmark   # time the k-d tree vs brute force (about 2 seconds)
+python3 benchmarks/plot.py   # turn the results into plots in benchmarks/results/
+```
+
+The cleaned dataset `data/songs.csv` is already in the repo. To rebuild it from the raw
+Kaggle file: `python3 data/clean_data.py path/to/raw.csv data/songs.csv`.
 
 ## Example
 
