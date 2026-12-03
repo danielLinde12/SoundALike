@@ -70,12 +70,22 @@ as features grow. The real plots come from the benchmarks.
 4. Bar chart comparing the chosen song's features with a match, showing *why* they matched.
 5. Timing panel: k-d tree vs brute force for the same search.
 
-## 4. Benchmark plots (TODO: benchmarks)
+## 4. Benchmark plots
 
-- **Time vs number of songs:** brute force grows in a straight line; the k-d tree stays nearly flat.
-- **Distances computed vs number of songs:** the same story, without timing noise.
-- **Speedup vs number of features (2 to 10):** the tree's advantage shrinks as features grow.
-  Being honest about where it fails is a strength, not a weakness.
+Plots are in `benchmarks/results/`. Every search in the benchmark was also checked
+against brute force, so all speedups are for exact answers.
+
+- **`experiment1_time.png`:** brute force grows in a straight line; the k-d tree stays
+  nearly flat. **6.6x faster at all 34,561 songs.** At 1,000 songs there's no gain
+  (0.96x): with few songs, the tree's extra work isn't worth it. Good honest point.
+- **`experiment1_distances.png`:** same story without timing noise. The tree checks
+  about 1,000 songs per search (3%), brute force checks all 34,561.
+- **`experiment2_speedup.png`:** speedup falls with every added feature: **about 40x with 2,
+  about 6x with 6 (our real data), and slower than brute force at 10 (0.6x).** This is the
+  "curse of dimensionality." Real and random songs follow almost the same line.
+
+One-line takeaway: *"Six features is still in the range where a k-d tree pays off,
+but each added feature costs a lot, and by ten it's worse than checking every song."*
 
 ## 5. Proof the tree gives exact answers (TODO after step 5)
 
