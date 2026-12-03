@@ -30,9 +30,11 @@ add more features (up to 10) for Experiment 2 without changing the C++ code.
 - Text fields that contain a comma or a double quote are wrapped in double quotes,
   and a quote inside a field is written twice (`""`). Python's `csv` module does
   this by default, and the C++ loader must handle it.
-- There are no missing values: the cleaning script drops any row with a missing field.
-- All feature values are already scaled to 0-1 by the cleaning script. The C++ code
-  does no scaling.
+- The raw Kaggle file marks unavailable feature values as `-1`; the cleaning script
+  treats these as missing and drops rows with any missing field.
+- Before scaling, the cleaning script caps each feature at its 1st and 99th
+  percentiles. It then min-max scales the capped values to 0-1. The C++ code does
+  no scaling.
 
 ## Example
 
