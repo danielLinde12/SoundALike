@@ -43,6 +43,8 @@ From the repo root:
 make test                    # build and run every correctness test
 make benchmark && ./benchmark   # time the k-d tree vs brute force (about 2 seconds)
 python3 benchmarks/plot.py   # turn the results into plots in benchmarks/results/
+make soundalike              # the search program the interface runs
+./soundalike <track_id> --language Korean --k 10
 ```
 
 The cleaned dataset `data/songs.csv` is already in the repo. To rebuild it from the raw

@@ -87,10 +87,18 @@ against brute force, so all speedups are for exact answers.
 One-line takeaway: *"Six features is still in the range where a k-d tree pays off,
 but each added feature costs a lot, and by ten it's worse than checking every song."*
 
-## 5. Proof the tree gives exact answers (TODO after step 5)
+## 5. Proof the tree gives exact answers
 
 Thousands of random searches, every one returning exactly the same songs as brute force.
 This backs up our problem statement: exact answers, fast, on one laptop.
+
+Built into the program itself: every search the interface makes runs the k-d tree AND
+brute force, and stops with an error if they ever disagree. It never has (thousands of
+test searches, every language). Also, Blinding Lights → Korean was computed twice,
+once in Python and once by our C++ program, with the same top 10.
+
+A fun demo pair: **Blinding Lights (The Weeknd) → "Like That" by ATEEZ** is the closest
+Korean song.
 
 ## 6. Proof our tests work
 
