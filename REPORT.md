@@ -116,7 +116,7 @@ lines, the skip test fails more often, and the search drifts toward visiting eve
 Roughly, the work grows exponentially with d (the "curse of dimensionality"), which
 Experiment 2 measures directly.
 
-Build is fast in practice: **7.2 ms** for all 34,561 songs, paid once when the program starts.
+Build is fast in practice: **7.0 ms** for all 34,561 songs, paid once when the program starts.
 
 ## 4. Evaluation
 
@@ -130,8 +130,8 @@ in the skip test failed the tie test (after we added it; see the AI usage sectio
 
 **Method.** `benchmarks/benchmark.cpp` times 500 searches (k = 10) per data point, using
 randomly chosen songs as queries, and checks every answer against brute force. All speedups
-below are for **exact** answers. Measured on one laptop. **TODO: add our machine (e.g.,
-"M-series MacBook, compiled with -O2").**
+below are for **exact** answers. Measured on a 13-inch MacBook Air (Apple M3, 8-core CPU, 16 GB RAM), macOS 26.7, compiled
+with Apple clang 21.0 at `-O2`.
 
 ### Experiment 1: number of songs (real data, 6 features)
 
@@ -139,14 +139,15 @@ below are for **exact** answers. Measured on one laptop. **TODO: add our machine
 
 | Songs | k-d tree (µs) | Brute force (µs) | Speedup | Songs checked by tree |
 | --- | --- | --- | --- | --- |
-| 1,000 | 5.0 | 4.8 | 0.96× | 311 (31%) |
-| 5,000 | 10.0 | 18.3 | 1.8× | 539 (11%) |
-| 10,000 | 13.2 | 35.0 | 2.6× | 701 (7%) |
-| 20,000 | 17.2 | 68.6 | 4.0× | 875 (4%) |
-| 34,561 | 19.7 | 130.8 | **6.6×** | 1,001 (**3%**) |
+| 1,000 | 4.9 | 5.2 | 1.05× | 303 (30%) |
+| 5,000 | 12.0 | 17.2 | 1.4× | 540 (11%) |
+| 10,000 | 16.5 | 33.5 | 2.0× | 733 (7%) |
+| 20,000 | 19.4 | 63.7 | 3.3× | 840 (4%) |
+| 34,561 | 28.2 | 114.6 | **4.1×** | 1,026 (**3%**) |
 
 Brute force grows in a straight line with the number of songs; the k-d tree grows slowly.
-At 1,000 songs there is no gain: the tree's extra bookkeeping costs as much as it saves. The
+At 1,000 songs there is almost no gain (1.05×): the tree's extra bookkeeping costs about as
+much as it saves. The
 gap widens with every song added, and at the full dataset the tree checks only 3% of songs.
 
 ![Distances computed vs number of songs](benchmarks/results/experiment1_distances.png)
@@ -160,14 +161,15 @@ uniform data with the same number of songs covers 2–10.
 
 | Features | Speedup (real) | Speedup (random) | Songs checked by tree (random) |
 | --- | --- | --- | --- |
-| 2 | 39.9× | 50.5× | 49 |
-| 4 | 16.7× | 16.8× | 231 |
-| 6 | 5.7× | 5.3× | 1,073 |
-| 8 | n/a | 2.0× | 3,594 |
-| 10 | n/a | **0.6×** | 16,219 |
+| 2 | 31.4× | 33.2× | 49 |
+| 4 | 12.5× | 17.4× | 225 |
+| 6 | 4.7× | 4.6× | 1,036 |
+| 8 | n/a | 1.07× | 3,544 |
+| 9 | n/a | **0.66×** | 7,415 |
+| 10 | n/a | **0.34×** | 16,123 |
 
-The speedup falls with every added feature, and by ten features the tree is **slower than
-brute force**. Real and random songs follow almost the same line. Six features is still
+The speedup falls with every added feature: at eight features the two are about even, and from
+nine features on the tree is **slower than brute force**. Real and random songs follow almost the same line. Six features is still
 comfortably in the range where a k-d tree pays off, but adding many more features (or
 using a richer description of each song) would call for a different structure, such as a
 ball tree, or for approximate search.
@@ -175,13 +177,15 @@ ball tree, or for approximate search.
 ### Discussion
 
 - **The tree wins where we need it.** On our real data it returns identical answers about
-  6–7× faster on average, and the advantage grows with the library.
+  4× faster on average while checking only 3% of songs, and the advantage grows with the library.
 - **It is not free.** It needs a build step, extra memory for the per-language trees, and
-  enough songs to pay off (no gain at 1,000).
-- **Timing a single search is noisy.** One search takes microseconds, so a single timing can
-  vary by 20% between runs. The benchmarks average 500 different queries. Repeating the
-  *same* query many times is not a fair alternative: it keeps that path of the tree in the
-  fastest memory and inflated the speedup to about 26× in our test, so we did not use it.
+  enough songs to pay off (almost no gain at 1,000).
+- **Times are noisy; songs checked are not.** One search takes microseconds, so even averages
+  over 500 searches wobble: in our run, brute force measured faster with 8 features than with 7,
+  which can't really be true. The number of songs checked depends only on the algorithm and
+  gives the same story without the noise, which is why we report both. Repeating the *same*
+  query many times is not a fair way to steady the timings: it keeps that path of the tree in
+  the fastest memory and inflated the speedup about 4× in our test, so we did not use it.
 - **Data quirks.** Telugu and Malayalam have under 300 songs each, so their trees are small.
   Kaggle labels language by artist, so a few songs are labeled by the artist's language
   rather than the song's (a K-pop group's Russian-titled song is labeled Korean).
@@ -197,7 +201,8 @@ with a **mistake tally** of every AI error we caught.
 benchmarks and the live program); we broke the code on purpose to confirm the tests catch
 bugs; we ran the interface end to end rather than only reading it; and we looked at every plot.
 
-**What AI got wrong** (from the tally; **TODO: update totals before submitting**):
+**What AI got wrong:** we caught **9 mistakes** (Bug 1 · Wrong assumption 2 · Missing case 3 ·
+Design 3), all fixed or rejected. Examples by kind:
 
 | Kind | Example | How we caught it |
 | --- | --- | --- |
