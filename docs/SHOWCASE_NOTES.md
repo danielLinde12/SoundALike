@@ -62,7 +62,7 @@ the other side can be closer, so we skip that whole branch."*
 This already shows both stories: a huge win with few features, and the advantage fading
 as features grow. The real plots come from the benchmarks.
 
-## 3. Live demo flow (TODO: interface)
+## 3. Live demo flow
 
 1. Type a song name and pick it.
 2. Show its 10 most similar songs.
