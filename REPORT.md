@@ -2,17 +2,15 @@
 
 CSC 212 Final Project, Fall 2026 · Daniel Linde, Kevin Chen
 
-> **Draft.** Sections marked **TODO** need our input before Dec 17.
-
 ## 1. Problem
 
-SoundAlike answers one question: *given a song you like, which songs sound most like it?*
+SoundAlike answers one question: _given a song you like, which songs sound most like it?_
 You pick a song, optionally choose a language, and it returns the most similar songs,
 for example the Korean songs that sound most like an English song.
 
 Music services answer this with AI models running on large server farms, and they usually
 accept approximate answers ("close enough") in exchange for speed. We are not competing with
-that. Our question is narrower: **how can one ordinary laptop find the *exact* most similar
+that. Our question is narrower: **how can one ordinary laptop find the _exact_ most similar
 songs, quickly?** This matters whenever there is no server to rely on, such as an app
 running offline on a personal music library.
 
@@ -103,12 +101,12 @@ real songs share identical features with another song. The skip test uses `<=` r
 
 n = number of songs, d = number of features (6), k = number of results (10).
 
-| Operation | k-d tree | Brute force |
-| --- | --- | --- |
-| Build | **O(n log n)**: `nth_element` is O(n) per level, over log n levels | none |
-| Search, average (small d) | about **O(log n)** nodes visited, plus O(k) per kept song | **O(n·d + n log k)** |
-| Search, worst case | **O(n·d)**: every node visited | O(n·d + n log k) |
-| Space | **O(n)** nodes; our per-language index stores each song twice (its language + All), still O(n) | O(1) extra |
+| Operation                 | k-d tree                                                                                       | Brute force          |
+| ------------------------- | ---------------------------------------------------------------------------------------------- | -------------------- |
+| Build                     | **O(n log n)**: `nth_element` is O(n) per level, over log n levels                             | none                 |
+| Search, average (small d) | about **O(log n)** nodes visited, plus O(k) per kept song                                      | **O(n·d + n log k)** |
+| Search, worst case        | **O(n·d)**: every node visited                                                                 | O(n·d + n log k)     |
+| Space                     | **O(n)** nodes; our per-language index stores each song twice (its language + All), still O(n) | O(1) extra           |
 
 The tree's average cost depends on how many branches the skip test removes. With few
 features most branches are skipped; as d grows, a query's search region touches more split
@@ -137,13 +135,13 @@ with Apple clang 21.0 at `-O2`.
 
 ![Search time vs number of songs](benchmarks/results/experiment1_time.png)
 
-| Songs | k-d tree (µs) | Brute force (µs) | Speedup | Songs checked by tree |
-| --- | --- | --- | --- | --- |
-| 1,000 | 4.9 | 5.2 | 1.05× | 303 (30%) |
-| 5,000 | 12.0 | 17.2 | 1.4× | 540 (11%) |
-| 10,000 | 16.5 | 33.5 | 2.0× | 733 (7%) |
-| 20,000 | 19.4 | 63.7 | 3.3× | 840 (4%) |
-| 34,561 | 28.2 | 114.6 | **4.1×** | 1,026 (**3%**) |
+| Songs  | k-d tree (µs) | Brute force (µs) | Speedup  | Songs checked by tree |
+| ------ | ------------- | ---------------- | -------- | --------------------- |
+| 1,000  | 4.9           | 5.2              | 1.05×    | 303 (30%)             |
+| 5,000  | 12.0          | 17.2             | 1.4×     | 540 (11%)             |
+| 10,000 | 16.5          | 33.5             | 2.0×     | 733 (7%)              |
+| 20,000 | 19.4          | 63.7             | 3.3×     | 840 (4%)              |
+| 34,561 | 28.2          | 114.6            | **4.1×** | 1,026 (**3%**)        |
 
 Brute force grows in a straight line with the number of songs; the k-d tree grows slowly.
 At 1,000 songs there is almost no gain (1.05×): the tree's extra bookkeeping costs about as
@@ -160,13 +158,13 @@ The real data has only six features, so it covers 2–6 (using the first d featu
 uniform data with the same number of songs covers 2–10.
 
 | Features | Speedup (real) | Speedup (random) | Songs checked by tree (random) |
-| --- | --- | --- | --- |
-| 2 | 31.4× | 33.2× | 49 |
-| 4 | 12.5× | 17.4× | 225 |
-| 6 | 4.7× | 4.6× | 1,036 |
-| 8 | n/a | 1.07× | 3,544 |
-| 9 | n/a | **0.66×** | 7,415 |
-| 10 | n/a | **0.34×** | 16,123 |
+| -------- | -------------- | ---------------- | ------------------------------ |
+| 2        | 31.4×          | 33.2×            | 49                             |
+| 4        | 12.5×          | 17.4×            | 225                            |
+| 6        | 4.7×           | 4.6×             | 1,036                          |
+| 8        | n/a            | 1.07×            | 3,544                          |
+| 9        | n/a            | **0.66×**        | 7,415                          |
+| 10       | n/a            | **0.34×**        | 16,123                         |
 
 The speedup falls with every added feature: at eight features the two are about even, and from
 nine features on the tree is **slower than brute force**. Real and random songs follow almost the same line. Six features is still
@@ -183,7 +181,7 @@ ball tree, or for approximate search.
 - **Times are noisy; songs checked are not.** One search takes microseconds, so even averages
   over 500 searches wobble: in our run, brute force measured faster with 8 features than with 7,
   which can't really be true. The number of songs checked depends only on the algorithm and
-  gives the same story without the noise, which is why we report both. Repeating the *same*
+  gives the same story without the noise, which is why we report both. Repeating the _same_
   query many times is not a fair way to steady the timings: it keeps that path of the tree in
   the fastest memory and inflated the speedup about 4× in our test, so we did not use it.
 - **Data quirks.** Telugu and Malayalam have under 300 songs each, so their trees are small.
@@ -204,15 +202,15 @@ bugs; we ran the interface end to end rather than only reading it; and we looked
 **What AI got wrong:** we caught **9 mistakes** (Bug 1 · Wrong assumption 2 · Missing case 3 ·
 Design 3), all fixed or rejected. Examples by kind:
 
-| Kind | Example | How we caught it |
-| --- | --- | --- |
-| Bug | A range check (`value < 0 \|\| value > 1`) let `"nan"` through, since every comparison with NaN is false | Code review |
-| Wrong assumption | The cleaning script invented its own output format and guessed the Kaggle column names | Reading its output; running it on the real file |
-| Missing case | Language filter was case-sensitive; no test had a tie on a split line, so a tie-breaking bug passed | A fake test file; breaking the code on purpose |
-| Design | Plain min-max scaling let one -40 dB song squash every other song's loudness into 0.79–1.0 | Kevin noticed; a test confirmed it |
-| Design | The first interface silently showed sample results for *any* song when the C++ program wasn't built | Running the interface without the program |
-| Missing case | Interface results vanished on any click, because Streamlit reruns the script | Running the interface |
-| Design | Averaging repeated identical searches for the demo inflated the speedup about 4× | Comparing against the benchmark results |
+| Kind             | Example                                                                                                  | How we caught it                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Bug              | A range check (`value < 0 \|\| value > 1`) let `"nan"` through, since every comparison with NaN is false | Code review                                     |
+| Wrong assumption | The cleaning script invented its own output format and guessed the Kaggle column names                   | Reading its output; running it on the real file |
+| Missing case     | Language filter was case-sensitive; no test had a tie on a split line, so a tie-breaking bug passed      | A fake test file; breaking the code on purpose  |
+| Design           | Plain min-max scaling let one -40 dB song squash every other song's loudness into 0.79–1.0               | Kevin noticed; a test confirmed it              |
+| Design           | The first interface silently showed sample results for _any_ song when the C++ program wasn't built      | Running the interface without the program       |
+| Missing case     | Interface results vanished on any click, because Streamlit reruns the script                             | Running the interface                           |
+| Design           | Averaging repeated identical searches for the demo inflated the speedup about 4×                         | Comparing against the benchmark results         |
 
 **What we fixed or rejected:** all of the above were fixed. We rejected the repeated-search
 timing outright, because it would have contradicted our own benchmarks.
@@ -224,11 +222,11 @@ where it saved time, and why "it compiles and the tests pass" wasn't enough.**
 
 **TODO: review and adjust together.**
 
-| | Main work |
-| --- | --- |
+|                  | Main work                                                                                                                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Daniel Linde** | Project setup, GitHub workflow, `Song` struct and CSV loader, brute-force baseline, k-d tree (build, search, tests), benchmarks and plots, per-language index and `soundalike` program, finishing the interface (speed panel, feature chart, bug fixes), reviews of Kevin's work, report |
-| **Kevin Chen** | Data-cleaning script and the cleaned dataset (including the outlier capping and `-1` handling he found), first version of the interface (search, language and k controls, results table, calling `soundalike`) |
-| **Both** | Proposal, design decisions, showcase |
+| **Kevin Chen**   | Data-cleaning script and the cleaned dataset (including the outlier capping and `-1` handling he found), first version of the interface (search, language and k controls, results table, calling `soundalike`)                                                                           |
+| **Both**         | Proposal, design decisions, showcase                                                                                                                                                                                                                                                     |
 
 The commit history and pull requests on GitHub show who did what, week by week.
 

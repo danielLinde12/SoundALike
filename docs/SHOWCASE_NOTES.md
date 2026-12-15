@@ -116,7 +116,7 @@ From the mistake tally in `AI_USAGE.md`:
 - **The NaN bug:** the range check `value < 0 || value > 1` let `"nan"` through, because
   every comparison with NaN is false. Fixed with `!(value >= 0 && value <= 1)`.
 - **The loudness outlier:** one very quiet song (-40 dB) squashed every other song's
-  loudness into 0.79-1.0. **TODO:** show before/after once we decide on clipping.
+  loudness into 0.79-1.0. Fixed by capping each feature at its 1st-99th percentile before scaling.
 - Total AI mistakes caught, by kind (update from the tally before the showcase).
 
 ## 8. Likely questions and short answers
