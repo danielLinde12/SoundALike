@@ -47,6 +47,17 @@ make soundalike              # the search program the interface runs
 ./soundalike <track_id> --language Korean --k 10
 ```
 
+To run the interface, use a Python virtual environment (newer Macs refuse
+system-wide `pip install`):
+
+```
+python3 -m venv .venv                       # once
+source .venv/bin/activate                   # each new terminal
+pip install -r interface/requirements.txt   # once
+make soundalike
+streamlit run interface/app.py
+```
+
 The cleaned dataset `data/songs.csv` is already in the repo. To rebuild it from the raw
 Kaggle file: `python3 data/clean_data.py path/to/raw.csv data/songs.csv`.
 
@@ -71,4 +82,4 @@ We use a public song dataset from Kaggle that lists audio features for each song
 
 ## Report
 
-Our full report, including design, analysis, and benchmark results, will be in [REPORT.md](REPORT.md).
+Our full report, including design, analysis, and benchmark results, is in [REPORT.md](REPORT.md).
