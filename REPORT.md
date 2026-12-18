@@ -222,8 +222,6 @@ where it saved time, and why "it compiles and the tests pass" wasn't enough.**
 
 ## 6. Contributions
 
-**TODO: review and adjust together.**
-
 |                  | Main work                                                                                                                                                                                                                                                                                |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Daniel Linde** | Project setup, GitHub workflow, `Song` struct and CSV loader, brute-force baseline, k-d tree (build, search, tests), benchmarks and plots, per-language index and `soundalike` program, finishing the interface (speed panel, feature chart, bug fixes), reviews of Kevin's work, report |
