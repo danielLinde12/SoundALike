@@ -1,8 +1,23 @@
 # SoundAlike: Finding Similar Songs with a k-d Tree
 
-CSC 212 Final Project, Fall 2026 · Daniel Linde, Kevin Chen
+CSC 212 Final Project, Fall 2026
 
-## 1. Problem
+## 1. Project overview
+
+**Team members**
+
+- Daniel Linde — daniel.linde@uri.edu
+- Kevin Chen — kevin.chen5@uri.edu
+
+**TA or instructor consultation**
+
+TA Gyanko Yussif, on October 26, 2026 (over Zoom), before we submitted the proposal.
+
+**GitHub repository**
+
+https://github.com/danielLinde12/SoundALike (build and run instructions are in `README.md`)
+
+## 2. Problem
 
 SoundAlike answers one question: _given a song you like, which songs sound most like it?_
 You pick a song, optionally choose a language, and it returns the most similar songs,
@@ -33,7 +48,7 @@ points are close (Euclidean distance). Finding similar songs is therefore a
 **The obvious approach** (our baseline) is brute force: measure the distance to every song
 and keep the k closest. It is always correct, but every search costs n distance calculations.
 
-## 2. Design
+## 3. Design
 
 ### The k-d tree
 
@@ -97,7 +112,7 @@ real songs share identical features with another song. The skip test uses `<=` r
   `soundalike`, and shows the matches, a feature-by-feature bar chart, and the speed
   comparison. All similarity math stays in our C++.
 
-## 3. Analysis
+## 4. Complexity analysis
 
 n = number of songs, d = number of features (6), k = number of results (10).
 
@@ -116,7 +131,7 @@ Experiment 2 measures directly.
 
 Build is fast in practice: **7.0 ms** for all 34,561 songs, paid once when the program starts.
 
-## 4. Evaluation
+## 5. Evaluation
 
 **Correctness.** `make test` runs four test files: the CSV loader, brute force, the k-d tree
 (11 test groups: hand-checked trees, balance, duplicates, ties on a split line, and 1,000
@@ -188,7 +203,7 @@ ball tree, or for approximate search.
   Kaggle labels language by artist, so a few songs are labeled by the artist's language
   rather than the song's (a K-pop group's Russian-titled song is labeled Korean).
 
-## 5. AI usage
+## 6. AI usage
 
 We used AI tools throughout: Claude (chat and Claude Code) for most of the C++ code, tests,
 benchmarks, documentation and planning, and GitHub Copilot and Claude for the data-cleaning
@@ -220,7 +235,7 @@ where it saved time, and why "it compiles and the tests pass" wasn't enough.**
 
 **Daniel:** AI was a helpful tutor and mentor for this project, especially with expanding off of ideas that I didn't know were possible. Coming into this project I was new to GitHub and creating any sort of application. Now I feel that I can confidently move around repositories and make changes within my own projects without feeling lost. Any topic that was new for me I made sure to have the AI stop whatever step we were on and do a full debrief until I got the rough concept of it. A good example of this was when I first implemented our data structure (a k-d tree). I had no prior knowledge of how this data structure functions and now I can confidently explain not only how it works for our specific project, but also how it can be helpful for certain data sets and applications. AI is not always perfect, but its mistakes helped me learn. The AI's biggest mistake was suggesting and implementing a timing method that inflated the speedup about 4x. Comparing it against our benchmark results caught this right away, so there was no real setback. The thing that surprised me the most about the AI's mistakes was when it sometimes caught them itself. For example, the AI wrote tests for our k-d tree and then broke the code on purpose to check them. One of those deliberate bugs still passed every test, which showed the tests had missed a tie-breaking case. The AI caught this and added the missing test before we had to step in. The AI didn't do this frequently so each time I went in and checked myself, but the fixes held up when I checked them. What I learned from this was that checking the output the AI gives even when it corrects its past mistakes is still crucial when building applications with AI.
 
-## 6. Contributions
+## 7. Team contributions
 
 |                  | Main work                                                                                                                                                                                                                                                                                |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -229,13 +244,3 @@ where it saved time, and why "it compiles and the tests pass" wasn't enough.**
 | **Both**         | Proposal, design decisions, showcase                                                                                                                                                                                                                                                     |
 
 The commit history and pull requests on GitHub show who did what, week by week.
-
-## How to build and run
-
-See `README.md`. In short:
-
-```
-make test
-make benchmark && ./benchmark && python3 benchmarks/plot.py
-make soundalike && streamlit run interface/app.py
-```
