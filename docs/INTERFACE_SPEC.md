@@ -84,10 +84,3 @@ Stretch (only if 1-5 work): a 2D map of songs, a "random song" button.
   `interface/requirements.txt`.
 - Work on a branch (e.g. `interface`), small commits, pull request when it works.
 - Log AI help in `AI_USAGE.md`; add anything the AI got wrong to the Mistake tally.
-- Add good demo ideas to `docs/SHOWCASE_NOTES.md`.
-
-## Timeline
-
-- **By Sun Dec 6:** Daniel finishes `soundalike`. Kevin has steps 1-3 working with the sample JSON.
-- **By Wed Dec 9:** the interface calls the real `soundalike`; steps 4-5 done.
-- **By Sun Dec 13:** polished, merged, and practiced for the Dec 18 showcase.

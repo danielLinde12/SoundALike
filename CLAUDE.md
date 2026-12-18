@@ -47,8 +47,6 @@ Repo: github.com/danielLinde12/SoundALike
   wrong, and what we fixed or rejected. Log notable AI help in `AI_USAGE.md` as we go.
   When review or a test finds a mistake in AI-written code, add a row to the **Mistake tally**
   in `AI_USAGE.md` and update its running totals.
-- When something would make a good showcase demo, picture, or Q&A answer, add it to
-  `docs/SHOWCASE_NOTES.md`.
 
 ## Repository layout
 
@@ -56,45 +54,23 @@ Repo: github.com/danielLinde12/SoundALike
 src/          C++ source (Song struct, CSV loader, brute force, k-d tree)
 tests/        Correctness tests
 benchmarks/   Timing experiments (C++) and plotting scripts (Python)
-data/         Cleaning script and cleaned dataset
+data/         Cleaning script and cleaned dataset (songs.csv)
+interface/    Streamlit app that runs ./soundalike and shows the results
+docs/         Team workflow and interface spec
 ```
 
-Use C++17. Keep the build simple (a Makefile or a short g++ command, documented in README.md).
+Build and test with the Makefile: `make test`, `make benchmark`, `make soundalike`.
+
+Use C++17.
 
 ## Roles
 
-- **Daniel:** k-d tree (build + k-nearest-neighbor search) and its tests; this week the C++
-  Song struct, CSV loader, and brute-force search.
-- **Kevin:** data cleaning (Python), brute-force baseline support, and the interface.
-- **Both:** benchmarks, plots, report, README.
+- **Daniel:** k-d tree (build, search, tests), Song struct and CSV loader, brute-force baseline,
+  benchmarks and plots, per-language index and `soundalike` program, finishing the interface.
+- **Kevin:** data cleaning script and dataset, first version of the interface.
+- **Both:** design decisions, report, showcase.
 
-## Schedule
-
-| Week of | Goal |
-| --- | --- |
-| Nov 2 | Clean dataset; get brute-force search working |
-| Nov 9 and Nov 16 | Build the k-d tree and its search; write tests |
-| Nov 23 | Finish and debug the tree; start the interface |
-| Nov 30 | Run experiments and make plots |
-| Dec 7 | Finish the interface; draft the report |
-| Dec 14 | Final fixes. Repo + REPORT.md due Dec 17 11:59pm; showcase Dec 18 |
-
-## This week's tasks (week of Nov 2)
-
-Data (Kevin):
-1. Explore the dataset: missing values, duplicates, songs per language.
-2. Python script: keep name, artist, language, and ~6 features; drop bad rows; scale features to 0–1.
-3. Save a cleaned CSV in `data/`.
-
-C++ (Daniel):
-1. `Song` struct: name, artist, language, feature array.
-2. Load the cleaned CSV into `std::vector<Song>` (start with a small hand-made CSV).
-3. Brute-force k-nearest search, with an optional language filter later.
-4. A small test on hand-checkable data.
-
-Agree on the CSV format (column names and order) first so the data and loader match.
-
-## Stretch goals (only after the core works)
+## Stretch goals (not done)
 
 Genre filter, 2D song map (PCA computed in Python, for display only), and a ball tree to compare
 against the k-d tree with many features.
