@@ -81,3 +81,6 @@ Testing/
 # Our Makefile is hand-written, not generated, so keep it
 # (the template above ignores every Makefile)
 !/Makefile
+
+# Python virtual environment (made with: python3 -m venv .venv)
+/.venv/
